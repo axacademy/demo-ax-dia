@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 트랜스포메이션 역량 진단</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script type="module" src="https://unpkg.com/heroicons@2.1.1/24/outline/index.js"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.16.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.1.2"
+  }
+}
+</script>
+<style>
+  body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.5s ease-out forwards;
+  }
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+  }
+  
+  /* Styles for PDF rendering */
+  .pdf-render {
+    background: white !important;
+    color: #212529 !important;
+  }
+  .pdf-render .opacity-0 {
+      opacity: 1 !important;
+  }
+  .pdf-render .animate-fade-in-up {
+      animation: none !important;
+      transform: none !important;
+      opacity: 1 !important;
+  }
+  .pdf-render .bg-slate-800\/60,
+  .pdf-render .bg-slate-900,
+  .pdf-render .bg-slate-700\/60 {
+    background-color: #f8fafc !important;
+    border-color: #e2e8f0 !important;
+  }
+  .pdf-render [class*="text-slate-"],
+  .pdf-render [class*="text-white"],
+  .pdf-render [class*="text-yellow-"],
+  .pdf-render [class*="text-blue-"] {
+    color: #212529 !important;
+  }
+  .pdf-render .recharts-text,
+  .pdf-render .recharts-legend-item-text {
+    fill: #212529 !important;
+  }
+  .pdf-render .recharts-polar-grid-concentric-polygon,
+  .pdf-render .recharts-cartesian-grid-horizontal line,
+  .pdf-render .recharts-cartesian-grid-vertical line {
+    stroke: #adb5bd !important;
+  }
+  .pdf-render .recharts-radar-polygon {
+      stroke: #0284c7 !important;
+      fill: #38bdf8 !important;
+  }
+  .pdf-render .recharts-bar-rectangle .recharts-cell {
+      shape-rendering: crispEdges;
+  }
+</style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-blue-950 text-slate-200 min-h-screen">
+  <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
